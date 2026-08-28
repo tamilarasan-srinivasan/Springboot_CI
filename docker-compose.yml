@@ -1,0 +1,13 @@
+services:
+
+  app:
+    build: .
+    container_name: ecommerce-api
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/ecommerce_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: tamiL@2005
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
